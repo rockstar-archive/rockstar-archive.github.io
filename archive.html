@@ -28,7 +28,144 @@
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet">
   <script src="script.js" defer></script>
+  <style>
+    .archive-warning-container {
+      max-width: 800px;
+      margin: 25px auto 15px auto;
+      padding: 24px;
+      background: rgba(255, 165, 0, 0.05);
+      border: 1px solid rgba(255, 165, 0, 0.2);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      font-family: 'Poppins', sans-serif;
+      text-align: left;
+    }
+    
+    .archive-warning-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 165, 0, 0.15);
+      padding-bottom: 12px;
+    }
+    
+    .archive-warning-header i {
+      font-size: 24px;
+      color: #ffa500;
+    }
+    
+    .archive-warning-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #ffa500;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .archive-warning-body {
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    .archive-warning-body p {
+      margin: 0 0 16px 0;
+    }
+    
+    .archive-download-info {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      border-left: 3px solid #ffa500;
+    }
+    
+    .archive-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px 30px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+    
+    .archive-meta-item strong {
+      color: #ffa500;
+    }
+    
+    .archive-meta-item code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #fff;
+    }
 
+    .archive-instructions {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      color: #cccccc;
+    }
+    
+    .archive-instructions code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      color: #ffa500;
+    }
+    
+    .archive-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+      color: #000 !important;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 165, 0, 0.2);
+    }
+    
+    .archive-download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 165, 0, 0.4);
+      background: linear-gradient(135deg, #ffb52e 0%, #ffa500 100%);
+    }
+
+    .archive-download-btn i {
+      font-size: 1.1rem;
+    }
+
+    .unavailable-card {
+      opacity: 0.5;
+      filter: grayscale(100%);
+      pointer-events: none;
+      cursor: not-allowed;
+      position: relative;
+    }
+    
+    .unavailable-card::before {
+      content: "OFFLINE";
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 69, 0, 0.85);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      z-index: 10;
+      pointer-events: none;
+    }
+  </style>
 </head>
 
 <body>
@@ -54,10 +191,20 @@
         <h1 class="fade-in">Our Archives</h1>
         <p class="lead slide-up">Explore our comprehensive collection of preserved Rockstar Games content, from early
           beta builds to complete website archives.</p>
+        
+        <div class="archive-warning-container slide-up">
+          <div class="archive-warning-header">
+            <i class="fa fa-exclamation-triangle"></i>
+            <h2>Temporary Archive Status</h2>
+          </div>
+          <div class="archive-warning-body">
+            <p>Our Article and Web Archives are currently down due to hosting issues, as our hoster h0rizon.dev can no longer provide us with the service. ⁠ We apologize for the inconvenience. ⁠ We are working on a solution that may be a download-only site that you will self-host. If you need to access any of the sites, please let us know on Discord; we will try to do our best to provide the site.</p>
+          </div>
+        </div>
       </section>
       <section class="archive-section">
         <div class="cards-grid">
-          <div class="archive-card">
+          <div class="archive-card unavailable-card">
             <a href="https://rockstar-archive.github.io/webarchive/" class="card-link">
               <div class="card-icon">
                 <img src="images/other/rockstarlogo.webp" alt="Website Archives">
@@ -92,7 +239,7 @@
               </div>
             </a>
           </div>-->
-          <div class="archive-card">
+          <div class="archive-card unavailable-card">
             <a href="https://rockstar-archive.h0rizon.dev/articles/" class="card-link">
               <div class="card-icon">
                 <img src="images/other/articleslogo.webp" alt="Article Archive">
